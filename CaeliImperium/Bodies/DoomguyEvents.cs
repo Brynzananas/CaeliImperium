@@ -320,74 +320,534 @@ public static class DoomguyEvents
         AddParriableProjectileGhost(CaeliImperiumAssets.ClayBossTarBallProjectileGhost);
         AddParriableProjectileGhost(CaeliImperiumAssets.GrandparentBossBoulderProjectileGhost);
         AddParriableProjectileGhost(CaeliImperiumAssets.GrandparentBossMiniBoulderProjectileGhost);
-        PatchProjectileStateToParriable(typeof(EntityStates.LemurianMonster.FireFireball), nameof(EntityStates.LemurianMonster.FireFireball.OnEnter), 3);
-        AddParriableStateVisuals<EntityStates.LemurianMonster.ChargeFireball>(3);
-        PatchProjectileStateToParriable(typeof(EntityStates.Vulture.Weapon.FireWindblade), nameof(EntityStates.Vulture.Weapon.FireWindblade.OnEnter), 3);
-        AddParriableStateVisuals<EntityStates.Vulture.Weapon.ChargeWindblade>(3);
-        PatchProjectileStateToParriable(typeof(EntityStates.MiniMushroom.SporeGrenade), nameof(EntityStates.MiniMushroom.SporeGrenade.FireGrenade), 0);
-        //AddParriableStateVisuals<EntityStates.MiniMushroom.SporeGrenade>();
-        PatchProjectileStateToParriable(typeof(EntityStates.GenericProjectileBaseState), nameof(EntityStates.GenericProjectileBaseState.FireProjectile), typeof(EntityStates.MinorConstruct.Weapon.FireConstructBeam), 3);
-        AddParriableStateVisuals<EntityStates.MinorConstruct.Weapon.ChargeConstructBeam>(3);
-        PatchProjectileStateToParriable(typeof(EntityStates.FlyingVermin.Weapon.Spit), nameof(EntityStates.FlyingVermin.Weapon.Spit.FireProjectile), 3);
-        AddParriableStateVisuals<EntityStates.FlyingVermin.Weapon.Spit>(3);
-        PatchProjectileStateToParriable(typeof(EntityStates.Bell.BellWeapon.ChargeTrioBomb), nameof(EntityStates.Bell.BellWeapon.ChargeTrioBomb.FixedUpdate), 3);
-        AddParriableStateVisuals<EntityStates.Bell.BellWeapon.ChargeTrioBomb>(3);
-        PatchProjectileStateToParriable(typeof(EntityStates.LemurianBruiserMonster.FireMegaFireball), nameof(EntityStates.LemurianBruiserMonster.FireMegaFireball.FixedUpdate), CustomLemurianBruiserParriableProjectile);
-        AddParriableStateVisuals<EntityStates.LemurianBruiserMonster.ChargeMegaFireball>();
-        PatchProjectileStateToParriable(typeof(EntityStates.GreaterWispMonster.FireCannons), nameof(EntityStates.GreaterWispMonster.FireCannons.OnEnter), 0);
-        AddParriableStateVisuals<EntityStates.GreaterWispMonster.ChargeCannons>();
-        PatchProjectileStateToParriable(typeof(EntityStates.GrandParentBoss.FireSecondaryProjectile), nameof(EntityStates.GrandParentBoss.FireSecondaryProjectile.Fire), 0);
-        AddParriableStateVisuals<EntityStates.GrandParentBoss.FireSecondaryProjectile>();
-        PatchProjectileStateToParriable(typeof(EntityStates.ClayBoss.FireTarball), nameof(EntityStates.ClayBoss.FireTarball.FireSingleTarball), 1);
-        AddParriableStateVisuals<EntityStates.ClayBoss.PrepTarBall>(1);
-        PatchProjectileStateToParriable(typeof(EntityStates.BeetleQueenMonster.FireSpit), nameof(EntityStates.BeetleQueenMonster.FireSpit.FireBlob), 0);
-        AddParriableStateVisuals<EntityStates.BeetleQueenMonster.ChargeSpit>();
-        AddParriableStateVisuals<EntityStates.RoboBallBoss.Weapon.ChargeEyeblast>();
-        AddParriableStateVisuals<EntityStates.RoboBallBoss.Weapon.ChargeSuperEyeblast>();
-        PatchProjectileStateToParriable(typeof(EntityStates.RoboBallBoss.Weapon.FireEyeBlast), nameof(EntityStates.RoboBallBoss.Weapon.FireEyeBlast.FixedUpdate), CustomRoboBallBossParriableProjectile);
-        AddParriableStateVisuals<EntityStates.LemurianBruiserMonster.ChargeMegaFireball>();
-        PatchProjectileStateToParriable(typeof(EntityStates.HermitCrab.FireMortar), nameof(EntityStates.HermitCrab.FireMortar.Fire), 0);
-        //AddParriableStateVisuals<EntityStates.HermitCrab.FireMortar>();
-        AddParriableStateVisuals<EntityStates.Bison.PrepCharge>();
-        PatchOverlapStateToParriable(typeof(EntityStates.Bison.Charge), nameof(EntityStates.Bison.Charge.FixedUpdate));
-        AddParriableStateVisuals<EntityStates.LemurianMonster.Bite>();
-        PatchOverlapStateToParriable(typeof(EntityStates.LemurianMonster.Bite), nameof(EntityStates.LemurianMonster.Bite.FixedUpdate));
-        AddParriableStateVisuals<EntityStates.WorkerUnit.WindUpDrillDash>();
-        PatchOverlapStateToParriable(typeof(EntityStates.WorkerUnit.FireDrillDash), nameof(EntityStates.WorkerUnit.FireDrillDash.AttackUpdate));
-        AddParriableStateVisuals<EntityStates.BeetleMonster.HeadbuttState>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BeetleMonster.HeadbuttState), nameof(EntityStates.BeetleMonster.HeadbuttState.FixedUpdate));
-        AddParriableStateVisuals<EntityStates.BeetleGuardMonster.GroundSlam>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BeetleGuardMonster.GroundSlam), nameof(EntityStates.BeetleGuardMonster.GroundSlam.FixedUpdate));
-        AddParriableStateVisuals<EntityStates.Vermin.Weapon.TongueLash>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.Vermin.Weapon.TongueLash));
-        AddParriableStateVisuals<EntityStates.Gup.GupSpikesState>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.Gup.GupSpikesState));
-        AddParriableStateVisuals<EntityStates.ImpMonster.DoubleSlash>();
-        PatchOverlapStateToParriable(typeof(EntityStates.ImpMonster.DoubleSlash), nameof(EntityStates.ImpMonster.DoubleSlash.HandleSlash));
-        AddParriableStateVisuals<EntityStates.ImpMonster.DoubleSlash>();
-        PatchOverlapStateToParriable(typeof(EntityStates.Lynx2Monster.TwoSwipes), nameof(EntityStates.Lynx2Monster.TwoSwipes.FixedUpdate));
-        AddParriableStateVisuals<EntityStates.Lynx2Monster.TwoSwipes>();
-        PatchOverlapStateToParriable(typeof(EntityStates.LynxAmbusher.SpearStrike), nameof(EntityStates.LynxAmbusher.SpearStrike.FireSpearStrike));
-        PatchOverlapStateToParriable(typeof(EntityStates.LynxAmbusher.SpearStrikeStationary), nameof(EntityStates.LynxAmbusher.SpearStrikeStationary.FireSpearStrike));
-        AddParriableStateVisuals<EntityStates.LynxAmbusher.SpearStrikeWindup>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.ImpMonster.DoubleSlash));
-        AddParriableStateVisuals<EntityStates.GrandParentBoss.GroundSwipe>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.GrandParentBoss.GroundSwipe));
-        AddParriableStateVisuals<EntityStates.BrotherMonster.SprintBash>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.BrotherMonster.SprintBash));
-        AddParriableStateVisuals<EntityStates.Halcyonite.GoldenSlash>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.Halcyonite.GoldenSlash));
-        AddParriableStateVisuals<EntityStates.Halcyonite.GoldenSwipe>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.Halcyonite.GoldenSwipe));
-        AddParriableStateVisuals<EntityStates.BrotherMonster.WeaponSlam>();
-        PatchOverlapStateToParriable(typeof(EntityStates.BrotherMonster.WeaponSlam), nameof(EntityStates.BrotherMonster.WeaponSlam.FixedUpdate));
-        PatchBlastAttackStateToParriable(typeof(EntityStates.BrotherMonster.WeaponSlam), nameof(EntityStates.BrotherMonster.WeaponSlam.FixedUpdate));
-        AddParriableStateVisuals<EntityStates.GolemMonster.ClapState>();
-        PatchBlastAttackStateToParriable(typeof(EntityStates.GolemMonster.ClapState), nameof(EntityStates.GolemMonster.ClapState.FixedUpdate));
-        AddParriableStateVisuals<EntityStates.ParentMonster.GroundSlam>();
-        PatchBlastAttackStateToParriable(typeof(EntityStates.ParentMonster.GroundSlam), nameof(EntityStates.ParentMonster.GroundSlam.FixedUpdate));
-        AddParriableStateVisuals<EntityStates.Wisp1Monster.ChargeEmbers>();
-        PatchBulletAttackStateToParriable(typeof(EntityStates.Wisp1Monster.FireEmbers), nameof(EntityStates.Wisp1Monster.FireEmbers.OnEnter));
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.LemurianMonster.FireFireball), nameof(EntityStates.LemurianMonster.FireFireball.OnEnter), 3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.LemurianMonster.ChargeFireball>(3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.Vulture.Weapon.FireWindblade), nameof(EntityStates.Vulture.Weapon.FireWindblade.OnEnter), 3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Vulture.Weapon.ChargeWindblade>(3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.MiniMushroom.SporeGrenade), nameof(EntityStates.MiniMushroom.SporeGrenade.FireGrenade), 0);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.GenericProjectileBaseState), nameof(EntityStates.GenericProjectileBaseState.FireProjectile), typeof(EntityStates.MinorConstruct.Weapon.FireConstructBeam), 3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.MinorConstruct.Weapon.ChargeConstructBeam>(3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.FlyingVermin.Weapon.Spit), nameof(EntityStates.FlyingVermin.Weapon.Spit.FireProjectile), 3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.FlyingVermin.Weapon.Spit>(3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.Bell.BellWeapon.ChargeTrioBomb), nameof(EntityStates.Bell.BellWeapon.ChargeTrioBomb.FixedUpdate), 3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Bell.BellWeapon.ChargeTrioBomb>(3);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.LemurianBruiserMonster.FireMegaFireball), nameof(EntityStates.LemurianBruiserMonster.FireMegaFireball.FixedUpdate), CustomLemurianBruiserParriableProjectile);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.LemurianBruiserMonster.ChargeMegaFireball>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.GreaterWispMonster.FireCannons), nameof(EntityStates.GreaterWispMonster.FireCannons.OnEnter), 0);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.GreaterWispMonster.ChargeCannons>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.GrandParentBoss.FireSecondaryProjectile), nameof(EntityStates.GrandParentBoss.FireSecondaryProjectile.Fire), 0);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.GrandParentBoss.FireSecondaryProjectile>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.ClayBoss.FireTarball), nameof(EntityStates.ClayBoss.FireTarball.FireSingleTarball), 1);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.ClayBoss.PrepTarBall>(1);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.BeetleQueenMonster.FireSpit), nameof(EntityStates.BeetleQueenMonster.FireSpit.FireBlob), 0);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.BeetleQueenMonster.ChargeSpit>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.RoboBallBoss.Weapon.ChargeEyeblast>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.RoboBallBoss.Weapon.ChargeSuperEyeblast>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.RoboBallBoss.Weapon.FireEyeBlast), nameof(EntityStates.RoboBallBoss.Weapon.FireEyeBlast.FixedUpdate), CustomRoboBallBossParriableProjectile);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.LemurianBruiserMonster.ChargeMegaFireball>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchProjectileStateToParriable(typeof(EntityStates.HermitCrab.FireMortar), nameof(EntityStates.HermitCrab.FireMortar.Fire), 0);
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Bison.PrepCharge>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.Bison.Charge), nameof(EntityStates.Bison.Charge.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.LemurianMonster.Bite>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.LemurianMonster.Bite), nameof(EntityStates.LemurianMonster.Bite.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.WorkerUnit.WindUpDrillDash>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.WorkerUnit.FireDrillDash), nameof(EntityStates.WorkerUnit.FireDrillDash.AttackUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.BeetleMonster.HeadbuttState>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BeetleMonster.HeadbuttState), nameof(EntityStates.BeetleMonster.HeadbuttState.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.BeetleGuardMonster.GroundSlam>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BeetleGuardMonster.GroundSlam), nameof(EntityStates.BeetleGuardMonster.GroundSlam.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Vermin.Weapon.TongueLash>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.Vermin.Weapon.TongueLash));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Gup.GupSpikesState>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.Gup.GupSpikesState));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.ImpMonster.DoubleSlash>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.ImpMonster.DoubleSlash), nameof(EntityStates.ImpMonster.DoubleSlash.HandleSlash));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.ImpMonster.DoubleSlash>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.Lynx2Monster.TwoSwipes), nameof(EntityStates.Lynx2Monster.TwoSwipes.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Lynx2Monster.TwoSwipes>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.LynxAmbusher.SpearStrike), nameof(EntityStates.LynxAmbusher.SpearStrike.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.LynxAmbusher.SpearStrikeStationary), nameof(EntityStates.LynxAmbusher.SpearStrikeStationary.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.LynxAmbusher.SpearStrikeWindup>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.ImpMonster.DoubleSlash));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.GrandParentBoss.GroundSwipe>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.GrandParentBoss.GroundSwipe));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.BrotherMonster.SprintBash>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.BrotherMonster.SprintBash));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Halcyonite.GoldenSlash>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.Halcyonite.GoldenSlash));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Halcyonite.GoldenSwipe>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BasicMeleeAttack), nameof(EntityStates.BasicMeleeAttack.AuthorityFireAttack), typeof(EntityStates.Halcyonite.GoldenSwipe));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.BrotherMonster.WeaponSlam>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchOverlapStateToParriable(typeof(EntityStates.BrotherMonster.WeaponSlam), nameof(EntityStates.BrotherMonster.WeaponSlam.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchBlastAttackStateToParriable(typeof(EntityStates.BrotherMonster.WeaponSlam), nameof(EntityStates.BrotherMonster.WeaponSlam.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.GolemMonster.ClapState>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchBlastAttackStateToParriable(typeof(EntityStates.GolemMonster.ClapState), nameof(EntityStates.GolemMonster.ClapState.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.ParentMonster.GroundSlam>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchBlastAttackStateToParriable(typeof(EntityStates.ParentMonster.GroundSlam), nameof(EntityStates.ParentMonster.GroundSlam.FixedUpdate));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            AddParriableStateVisuals<EntityStates.Wisp1Monster.ChargeEmbers>();
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
+        try
+        {
+            PatchBulletAttackStateToParriable(typeof(EntityStates.Wisp1Monster.FireEmbers), nameof(EntityStates.Wisp1Monster.FireEmbers.OnEnter));
+        }
+        catch (Exception e)
+        {
+            CaeliImperiumPlugin.Log.LogError(e);
+        }
         List<GameObject> gameObjects = [CaeliImperiumAssets.VultureHunterBody, CaeliImperiumAssets.TitanGoldBody, CaeliImperiumAssets.FalseSonBossBody, CaeliImperiumAssets.FalseSonBossBrokenLunarShardBody, CaeliImperiumAssets.FalseSonBossBrokenLunarShardBody, CaeliImperiumAssets.FalseSonBossLunarShardBody, CaeliImperiumAssets.FalseSonBossBrokenLunarShardBody, CaeliImperiumAssets.BrotherBody, CaeliImperiumAssets.BrotherHurtBody, CaeliImperiumAssets.SolusHeartBody, CaeliImperiumAssets.SolusWingBody, CaeliImperiumAssets.MiniVoidRaidCrabBaseBody, CaeliImperiumAssets.MiniVoidRaidCrabPhase1Body, CaeliImperiumAssets.MiniVoidRaidCrabPhase2Body, CaeliImperiumAssets.MiniVoidRaidCrabPhase3Body, CaeliImperiumAssets.ReaperBody, CaeliImperiumAssets.ProvidenceBody];
         foreach (GameObject gameObject1 in gameObjects)
         {

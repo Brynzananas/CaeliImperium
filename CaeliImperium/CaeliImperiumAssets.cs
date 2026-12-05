@@ -213,7 +213,18 @@ public static class CaeliImperiumAssets
         BomberWisp2Events.BodyPrefab = assetBundle.LoadAsset<GameObject>("Assets/CaeliImperium/Bodies/BomberWisp2/CIBomberWisp2Body.prefab").RegisterBody(BomberWisp2Events.Init, Configs.BomberWispConfigs.sectionName);
         //ClaySwordsmanEvents.BodyPrefab = assetBundle.LoadAsset<GameObject>("Assets/CaeliImperium/Bodies/ClaySwordsman/CIClaySwordsmanBody.prefab").RegisterBody(ClaySwordsmanEvents.Init);
         //VictorEvents.BodyPrefab = assetBundle.LoadAsset<GameObject>("Assets/CaeliImperium/Bodies/Victor/Character/CIVictorBody.prefab").RegisterBody(VictorEvents.Init);
-        if (CaeliImperiumConfigs.AlphaContent.Value) DoomguyEvents.BodyPrefab = assetBundle.LoadAsset<GameObject>("Assets/CaeliImperium/Bodies/Doomguy/CIDoomguyBody.prefab").RegisterBody(DoomguyEvents.Init);
+        if (CaeliImperiumConfigs.AlphaContent.Value)
+        {
+            try
+            {
+                DoomguyEvents.BodyPrefab = assetBundle.LoadAsset<GameObject>("Assets/CaeliImperium/Bodies/Doomguy/CIDoomguyBody.prefab").RegisterBody(DoomguyEvents.Init);
+            }
+            catch (Exception e)
+            {
+                CaeliImperiumPlugin.Log.LogError(e);
+            }
+        }
+        
         CannotbeCraftedFromMonsterChest = ItemAPI.AddItemTag("CannotbeCraftedFromMonsterChest");
         MonsterChestEvents.MonsterChest = assetBundle.LoadAsset<GameObject>("Assets/CaeliImperium/Interactables/MonsterChest/MonsterChest.prefab").RegisterNetworkPrefab(MonsterChestEvents.Init, Configs.MonsterChestConfigs.sectionName);
         PipelineRefineryEvents.PipelineRefinery = assetBundle.LoadAsset<GameObject>("Assets/CaeliImperium/Interactables/PipelineRefinery/Refinery/PipelineRefinery.prefab").RegisterNetworkPrefab(PipelineRefineryEvents.Init);
